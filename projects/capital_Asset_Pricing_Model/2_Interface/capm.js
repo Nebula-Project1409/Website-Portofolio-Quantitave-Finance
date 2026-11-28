@@ -62,7 +62,7 @@ copyButton.addEventListener("click", () => {
 const formatPersen = x => (x * 100).toFixed(1) + "%";
 const formatRupiah = x => "Rp" + Math.round(x).toLocaleString("en-US");
 
-fetch(HASIL_URL)
+/* fetch(HASIL_URL)
     .then(response => {
         if (!response.ok) throw new Error("not found");
         return response.json();
@@ -91,7 +91,61 @@ fetch(HASIL_URL)
     .catch(() => {
         document.getElementById("mMeta").textContent =
             "Results file not found yet. Run the Python script once to create it.";
+    }); */
+
+
+/* ---------- TAB 2: CAPM RESULTS ---------- */
+const fmtPct = (x, d = 1) => (x * 100).toFixed(d) + "%";
+const fmtP = p => (p < 0.001 ? "<0.001" : p.toFixed(3));
+
+fetch(HASIL_URL)
+    .then(response => {
+        if (!response.ok) throw new Error("not found");
+        return response.json();
+    })
+    .then(h => {
+        const setText = (id, text) => { document.getElementById(id).textContent = text; };
+        const stocks = h.stocks;
+
+        const months = stocks.map(s => s.observations);
+        const minM = Math.min(...months), maxM = Math.max(...months);
+        const monthsText = minM === maxM ? String(minM) : minM + "–" + maxM;
+
+        setText("mMeta", stocks.map(s => s.company).join(", ") + " · market index " + h.market_index +
+            " · " + h.period[0] + " to " + h.period[1] + " · " + monthsText + " monthly observations");
+        setText("mPremium", fmtPct(h.market_premium_annual, 2));
+        setText("mRf", fmtPct(h.risk_free_last, 2));
+        setText("mMkt", fmtPct(h.market_return_annual, 2));
+        setText("mMonths", monthsText);
+
+        const byBeta = stocks.slice().sort((a, b) => b.beta - a.beta);
+        const hi = byBeta[0], lo = byBeta[byBeta.length - 1];
+        let key = "Key finding: " + hi.company + " has the highest beta (" + hi.beta.toFixed(2) +
+            ") and " + lo.company + " the lowest (" + lo.beta.toFixed(2) +
+            "). A beta above 1 means the stock tends to move more than the market; below 1, less.";
+        if (h.market_premium_annual <= 0) {
+            key += " Note: the market risk premium is not positive in this sample, so the CAPM expected returns are not economically meaningful.";
+        }
+        setText("mKey", key);
+
+        document.getElementById("capmRows").innerHTML = stocks.map(s =>
+            "<tr><td><strong>" + s.company + "</strong><br><small>" + s.ticker + "</small></td>" +
+            "<td>" + s.beta.toFixed(3) + "</td>" +
+            "<td>" + s.beta_ci_low.toFixed(3) + " to " + s.beta_ci_high.toFixed(3) + "</td>" +
+            "<td>" + s.beta_t.toFixed(2) + "</td>" +
+            "<td>" + fmtP(s.beta_p) + "</td>" +
+            "<td>" + s.r2.toFixed(3) + "</td>" +
+            "<td>" + fmtPct(s.alpha_monthly, 2) + "</td>" +
+            "<td>" + fmtP(s.alpha_p) + "</td>" +
+            "<td>" + fmtPct(s.capm_expected_annual) + "</td>" +
+            "<td>" + fmtPct(s.historical_return_annual) + "</td></tr>").join("");
+    })
+    .catch(() => {
+        document.getElementById("mMeta").textContent =
+            "Results file not found yet. Run CAPM.py once to create hasil.json.";
     });
+
+
 
  /* ---------- TAB 3: UPLOAD CSV & DATA ---------- */
 const stocks = new Map(); // nama -> {dates, closes, priceCol}
