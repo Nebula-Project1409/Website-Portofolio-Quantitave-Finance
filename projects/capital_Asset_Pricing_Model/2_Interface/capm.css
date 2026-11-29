@@ -1162,3 +1162,11 @@
 }
 .mc-wide-table td { white-space: nowrap; }
 .mc-wide-table td small { color: #806d68; }
+
+.mc-panel-title {
+    margin: 0 0 20px;
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #3a1e20;
+}

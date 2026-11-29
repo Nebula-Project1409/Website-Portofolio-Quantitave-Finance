@@ -622,7 +622,6 @@ def plot_capm_regression(regression_data, results_df):
         ax.set_ylabel("Stock Excess Return (%)")
 
         ax.legend()
-
     # Sembunyikan kotak kosong jika jumlah perusahaan ganjil
     for ax in flat_axes[len(companies):]:
         ax.axis("off")

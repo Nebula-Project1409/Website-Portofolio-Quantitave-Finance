@@ -325,86 +325,62 @@ python CAPM.py</pre>
     </div>
 
        <!-- TAB 3: TRY IT YOURSELF -->
-    <div class="mc-panel" id="simulator">
+        <div class="mc-panel" id="simulator">
 
         <div class="mc-section-heading">
             <span>03 / INTERACTIVE EXPERIENCE</span>
             <h2>Try It Yourself</h2>
-            <p>Upload your own stock and market prices and estimate beta and expected return.</p>
+            <p>Upload your own stock, market and risk-free data and estimate beta and expected return.</p>
         </div>
 
         <div class="mc-simulator-layout">
 
             <div class="mc-input-panel">
+                <h3 class="mc-panel-title">Your data</h3>
 
                 <div class="mc-field">
-                    <span class="mc-label">1. Upload stock data (CSV, one stock per file)</span>
+                    <span class="mc-label">1. Stock prices (CSV, one stock per file)</span>
                     <label class="mc-drop" id="dropZone" for="csvFiles">
-                        <strong>Drop CSV files here</strong>
+                        <strong>Drop stock CSV files here</strong>
                         <span>or click to choose · Investing.com or Yahoo Finance · max 10 files</span>
                     </label>
                     <input type="file" id="csvFiles" accept=".csv" multiple hidden>
                     <ul class="mc-file-list" id="fileList"></ul>
-                    <p class="mc-hint" id="csvStatus">No files yet. The file needs a Date column and a Close / Price column.</p>
-                </div>
-
-                
-
-                                <div class="mc-field">
-                    <label class="mc-label" for="inPeriod">Historical period</label>
-                    <select id="inPeriod">
-                        <option value="1">Last 1 year</option>
-                        <option value="3">Last 3 years</option>
-                        <option value="5" selected>Last 5 years</option>
-                        <option value="99">All uploaded data</option>
-                    </select>
+                    <p class="mc-hint" id="csvStatus">No stock files yet.</p>
+                    <p class="mc-hint">Daily or monthly prices both work. Prices adjusted for dividends (Yahoo "Adj Close") give a fuller return than plain closing prices.</p>
                 </div>
 
                 <div class="mc-field">
-                    <label class="mc-label" for="inHorizon">Simulation horizon</label>
-                    <select id="inHorizon">
-                        <option value="100">100 trading days (≈ 5 months)</option>
-                        <option value="126">126 trading days (≈ 6 months)</option>
-                        <option value="252" selected>252 trading days (≈ 1 year)</option>
-                        <option value="504">504 trading days (≈ 2 years)</option>
-                    </select>
+                    <span class="mc-label">2. Market index prices (CSV, one file)</span>
+                    <label class="mc-drop" id="mktDrop" for="mktFile">
+                        <strong>Drop the market index CSV here</strong>
+                        <span>e.g. IHSG (IDX Composite) from Investing.com</span>
+                    </label>
+                    <input type="file" id="mktFile" accept=".csv" hidden>
+                    <p class="mc-hint" id="mktInfo">No market file yet.</p>
                 </div>
 
                 <div class="mc-field">
-                    <label class="mc-label" for="inSims">Number of simulations</label>
-                    <select id="inSims">
-                        <option value="1000">1,000 paths</option>
-                        <option value="5000">5,000 paths</option>
-                        <option value="10000" selected>10,000 paths</option>
-                    </select>
+                    <span class="mc-label">3. Risk-free rate (CSV of bond yields, one file)</span>
+                    <label class="mc-drop" id="rfDrop" for="rfFile">
+                        <strong>Drop the bond yield CSV here</strong>
+                        <span>3-month government bond yield, in percent per year</span>
+                    </label>
+                    <input type="file" id="rfFile" accept=".csv" hidden>
+                    <p class="mc-hint" id="rfInfo">No risk-free file yet.</p>
+                    <p class="mc-hint">Prefer a short tenor such as 3 months. Beta is estimated from monthly returns, so a short-term rate matches that horizon. A long bond (for example 10 years) also contains a term premium and price risk.</p>
                 </div>
 
-                <div class="mc-field">
-                    <span class="mc-label">Confidence level</span>
-                    <div class="mc-seg">
-                        <button type="button" data-conf="0.90">90%</button>
-                        <button type="button" data-conf="0.95" class="on">95%</button>
-                        <button type="button" data-conf="0.99">99%</button>
-                    </div>
-                </div>
-
-                <div class="mc-field">
-                    <label class="mc-label" for="inCapital">Initial capital (Rp)</label>
-                    <input type="number" id="inCapital" value="100000000" min="1000000" step="1000000">
-                </div>
-
-                <button type="button" id="runSimulation" disabled>Run Simulation</button>
+                <button type="button" id="runSimulation" disabled>Run CAPM</button>
             </div>
 
             <div class="mc-results-panel" id="simResults">
-                <p class="mc-placeholder">Upload at least one CSV and press Run Simulation. Your results will appear here.</p>
+                <p class="mc-placeholder">Upload your stock, market and risk-free files, then press Run CAPM. Your results will appear here.</p>
             </div>
 
         </div>
 
     </div>
-    
-</section>
 
 </main>
 
