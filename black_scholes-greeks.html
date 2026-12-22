@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black-Scholes and Greeks | Nebula Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../../style.css">
+    <link rel="stylesheet" href="black_scholes-greeks.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar-inner">
+        <a class="logo" href="../../../index.html#home" aria-label="Home">
+            <img src="../../../img/logo-ghina.png" alt="Ghina" onerror="this.parentNode.classList.add('no-img');this.remove()">
+        
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="menu" id="menu" aria-label="Main">
+            <a href="../../../index.html#home">Home</a>
+            <a href="../../../index.html#about">About</a>
+            <a href="../../../index.html#education">Education</a>
+            <a class="active" href="../../../projects.html">Projects</a>
+            <a href="../../../index.html#research">Research</a>
+            <a href="../../../index.html#skills">Skills</a>
+            <a href="../../../index.html#contact">Contact</a>
+            <a class="menu-cv" href="#">Download CV</a>
+        </nav>
+        <div class="nav-actions">
+            <a class="btn btn-solid btn-small" href="#">Download CV
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="mc-hero">
+    <!--<img class="mc-hero-art" src="images/grafik_5_roc_lr_vs_rf.png" alt="ROC curves of Logistic Regression and Random Forest">-->
+    <div class="mc-hero-inner">
+        <span class="mc-hero-tag">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+             Derivatives
+        </span>
+        <h1>Black-Scholes &amp; Greeks</h1>
+        <p class="mc-hero-sub">Modeling and Comparing American and European Option Pricing and Greeks Using Tesla (TSLA) Stock Data</p>
+        <ul class="mc-hero-chips">
+            <li>Python</li>
+            <li>NumPy</li>
+            <li>SciPy</li>
+            <li>Pandas</li>
+            <li>Matplotlib</li>
+        </ul>
+    </div>
+</section>
+<!-- MONTE CARLO PROJECT TABS -->
+
+<section class="mc-workspace">
+
+        <!-- TAB NAVIGATION: TIGA KARTU -->
+    <div class="mc-cards">
+
+        <a class="mc-card active" href="#concept" data-tab="concept">
+            <div class="mc-card-visual mc-visual-video" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
+            </div>
+            <div class="mc-card-body">
+                <h2 class="mc-card-title">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>
+                    Concept Video
+                </h2>
+                <p class="mc-card-desc">Understand how American and European options are priced and how option Greeks measure sensitivity to market changes.</p>
+                <span class="mc-card-cta">Watch Video &rarr;</span>
+            </div>
+        </a>
+
+        <a class="mc-card" href="#code" data-tab="code">
+            <div class="mc-card-visual mc-visual-code" aria-hidden="true">
+               <div class="mc-win-bar"><i></i><i></i><i></i><span>blacksholes_and_greeks.py</span></div>
+                <pre>from __future__ import annotations import argparse
+import json 
+import math 
+import sys from dataclasses 
+import dataclass, replace 
+</pre>
+            </div>
+            <div class="mc-card-body">
+                <h2 class="mc-card-title">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    Full Code
+                </h2>
+                <p class="mc-card-desc">Explore the complete Python implementation of the Black-Scholes and binomial tree models, with Greeks and sensitivity analysis.</p>
+                <span class="mc-card-cta">View Code &rarr;</span>
+            </div>
+        </a>
+
+        <a class="mc-card" href="#simulator" data-tab="simulator">
+            <div class="mc-card-visual mc-visual-chart" aria-hidden="true">
+            <!-- <img src="images/grafik_5_roc_lr_vs_rf.png" alt=""> -->
+            </div>
+            <div class="mc-card-body">
+                <h2 class="mc-card-title">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>
+                    Try It Yourself
+                </h2>
+                <p class="mc-card-desc">Enter your own option parameters and see European and American prices and Greeks update instantly.</p>
+                <span class="mc-card-cta">Try the Model &rarr;</span>
+            </div>
+        </a>
+
+    </div>
+
+
+   
+    
+<!-- TAB 1: CONCEPT VIDEO -->
+<div class="mc-panel active" id="concept">
+
+    <div class="mc-section-heading">
+        <span>01 / LEARN THE MODEL</span>
+        <h2>Understanding Black-Scholes and Greeks Models</h2>
+        <p>
+            Explore option pricing methodologies, derivatives valuation, and risk sensitivity analysis through American and European options in financial markets.
+        </p>
+    </div>
+
+    <div class="mc-video-layout">
+
+        <div class="mc-video-container">
+            <!-- GANTI DENGAN VIDEO NANTI -->
+            <div class="mc-video-placeholder">
+                <span class="mc-play-icon">▶</span>
+                <p>Video Walkthrough</p>
+                <small>Black-Scholes and Greeks Models</small>
+            </div>
+        </div>
+
+        <div class="mc-video-description">
+            <span>VIDEO OVERVIEW</span>
+            <h3>Understanding Option Pricing and Derivatives Valuation</h3>
+            <p>
+                Learn how Black-Scholes and Binomial Tree models
+                are used to value European and American options,
+                while option Greeks measure price sensitivity
+                to changes in market conditions.
+            </p>
+
+            <div class="mc-video-meta">
+                <span>QUANTITATIVE FINANCE</span>
+                <span>MODEL WALKTHROUGH</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mc-learning-materials">
+
+        <div class="mc-subheading">
+            <span>LEARNING MATERIALS</span>
+            <h3>What You Will Learn</h3>
+        </div>
+
+        <div class="mc-learning-grid">
+
+            <article class="mc-concept-card">
+                <span>01</span>
+                <h4>Option Pricing Fundamentals</h4>
+                <p>
+                    Understand the fundamentals of options, including
+                    call and put options, strike prices, expiration dates,
+                    and European and American exercise styles.
+                </p>
+                </article>
+
+                <article class="mc-concept-card">
+                    <span>02</span>
+                    <h4>Option Pricing Model Construction</h4>
+                    <p>
+                        Explore how stock prices, volatility, time to maturity,
+                        and risk-free rates are used in Black-Scholes and
+                        Binomial Tree models to calculate option values.
+                    </p>
+                </article>
+
+                <article class="mc-concept-card">
+                    <span>03</span>
+                    <h4>Greeks & Sensitivity Analysis</h4>
+                    <p>
+                        Learn how Delta, Gamma, Theta, Vega, and Rho measure
+                        option price sensitivity to changes in market variables
+                        and help assess derivatives risk.
+                    </p>
+            </article>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- TAB 2: FULL CODE -->
+            <!-- TAB 2: FULL CODE -->
+    <div class="mc-panel" id="code">
+
+        <div class="mc-section-heading">
+            <span>02 / EXPLORE THE MODEL</span>
+            <h2>Full Code</h2>
+            <p>Explore the complete Python implementation and model results.</p>
+        </div>
+
+        <div class="mc-code-layout">
+
+            <div class="mc-source-code">
+                <div class="mc-code-header">
+                    <h3>blacksholes_and_greeks.py</h3>
+                    <div class="mc-code-actions">
+                        <button type="button" id="copyCode">Copy Code</button>
+                    </div>
+                </div>
+<pre><code id="codeText">Loading code…</code></pre>
+            </div>
+
+            <aside class="mc-code-side">
+                <div class="mc-side-card">
+                    <h3>Download and open</h3>
+                    <a class="mc-btn mc-btn-solid" id="downloadCode" href="../1_Model/blacksholes_and_greeks.py" download="blacksholes_and_greeks.py">Download blacksholes_and_greeks.py</a>
+                    <a class="mc-btn mc-btn-outline" href="https://github.com/Nebula-Project1409" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                </div>
+
+                <div class="mc-side-card">
+                    <h3>How to run</h3>
+                    <pre class="mc-cmd">pip install numpy pandas matplotlib openpyxl scipy
+python blackscholes_and_greeks.py</pre>
+                </div>
+
+                <div class="mc-side-card">
+                    <h3>What the code does</h3>
+                    <p>
+                        Loads and processes stock market data, calculates historical
+                        volatility, and applies the Black-Scholes-Merton model for
+                        European options and the CRR Binomial Tree model for American
+                        options. It calculates Call and Put option prices, evaluates
+                        option Greeks (Delta, Gamma, Theta, Vega, and Rho), performs
+                        sensitivity analysis, and exports the results, charts, and
+                        Excel reports.
+                    </p>
+                </div>
+            </aside>
+
+        </div>
+
+        <div class="mc-subheading">
+            <span>RESULTS</span>
+            <h3>Results from my analysis</h3>
+        </div>
+        <p class="mc-metrics-note" id="mMeta">Loading results…</p>
+
+        <div class="mc-metrics">
+            <article class="mc-metric"><span>Stock price (S)</span><strong id="rSpot">–</strong><small>Tesla closing price</small></article>
+            <article class="mc-metric"><span>Volatility</span><strong id="rVol">–</strong><small id="rVolNote">historical, annualised</small></article>
+            <article class="mc-metric"><span>Risk-free rate</span><strong id="rRate">–</strong><small>US 6-month Treasury yield</small></article>
+            <article class="mc-metric"><span>Maturity</span><strong id="rMat">–</strong><small id="rStrike">strike</small></article>
+        </div>
+
+        <div class="mc-res-two">
+            <div class="mc-chart-card">
+                <h3>Option prices</h3>
+                <p class="mc-caption">Same inputs, two exercise styles. The last column is what the right to exercise early is worth.</p>
+                <table class="mc-result-table">
+                    <thead><tr><th>OPTION</th><th>EUROPEAN</th><th>AMERICAN</th><th>EARLY-EXERCISE PREMIUM</th></tr></thead>
+                    <tbody id="priceRows"><tr><td colspan="4">Loading…</td></tr></tbody>
+                </table>
+            </div>
+            <div class="mc-chart-card">
+                <h3>Model checks</h3>
+                <p class="mc-caption" id="rValid">Loading…</p>
+                <p class="mc-caption">The checks include the Hull textbook benchmark, put-call parity, Greeks against numerical derivatives, binomial tree convergence, a Monte Carlo simulation, and a comparison of the Excel formulas with Python.</p>
+            </div>
+        </div>
+
+        <div class="mc-chart-card">
+            <h3>Greeks</h3>
+            <p class="mc-caption">Theta per calendar day, Vega per +1 volatility point, Rho per +1% interest rate.</p>
+            <table class="mc-result-table">
+                <thead><tr><th>GREEK</th><th>EUROPEAN CALL</th><th>EUROPEAN PUT</th><th>AMERICAN CALL</th><th>AMERICAN PUT</th></tr></thead>
+                <tbody id="greekRows"><tr><td colspan="5">Loading…</td></tr></tbody>
+            </table>
+        </div>
+
+        <div class="mc-code-charts">
+            <div class="mc-chart-card mc-chart-wide">
+                <h3>Call vs Put Option Price</h3>
+                <img src="../1_Model/output/charts/01_call_vs_put_price.png" alt="Call and put option value against spot price, and profit and loss at expiry">
+                <p class="mc-caption">Left: option value against the stock price. Right: profit or loss at expiry after paying the premium, with the break-even points.</p>
+            </div>
+
+            <div class="mc-chart-card mc-chart-wide">
+                <h3>Greeks Profile</h3>
+                <img src="../1_Model/output/charts/02_greeks.png" alt="Delta, Gamma, Theta, Vega and Rho against the stock price">
+                <p class="mc-caption">How each Greek changes with the stock price. The last panel shows Gamma growing sharply as expiry gets close.</p>
+            </div>
+
+            <div class="mc-chart-card mc-chart-wide">
+                <h3>Volatility Sensitivity</h3>
+                <img src="../1_Model/output/charts/03_volatility_sensitivity.png" alt="Option prices and Vega against volatility">
+                <p class="mc-caption">Higher volatility makes both options more expensive. Vega shows how much each extra volatility point adds.</p>
+            </div>
+
+            <div class="mc-chart-card mc-chart-wide">
+                <h3>Stock Price and Volatility Heat Maps</h3>
+                <img src="../1_Model/output/charts/04_spot_vol_heatmaps.png" alt="Heat maps of option prices across stock price and volatility">
+                <p class="mc-caption">Option prices across a grid of stock prices and volatilities. Darker cells are more expensive.</p>
+            </div>
+
+            <div class="mc-chart-card mc-chart-wide">
+                <h3>Time-to-Maturity Sensitivity</h3>
+                <img src="../1_Model/output/charts/05_time_sensitivity.png" alt="Option prices and Theta against time to maturity">
+                <p class="mc-caption">Longer maturity means more expensive options. Time decay (Theta) speeds up as expiry approaches.</p>
+            </div>
+        </div>
+
+    </div>
+
+         
+        <!-- TAB 3: TRY IT YOURSELF -->
+    <div class="mc-panel" id="simulator">
+
+        <div class="mc-section-heading">
+            <span>03 / INTERACTIVE EXPERIENCE</span>
+            <h2>Try It Yourself</h2>
+            <p>Change the inputs and see European and American option prices and Greeks update instantly.</p>
+        </div>
+
+        <div class="mc-simulator-layout">
+
+            <div class="mc-input-panel">
+                <h3 class="mc-panel-title">Option parameters</h3>
+
+                <div class="mc-row">
+                    <div class="mc-field">
+                        <label class="mc-label" for="bsS">Stock price (S)</label>
+                        <input type="number" id="bsS" value="449.72" min="0" step="1">
+                    </div>
+                    <div class="mc-field">
+                        <label class="mc-label" for="bsK">Strike price (K)</label>
+                        <input type="number" id="bsK" value="450" min="0" step="1">
+                    </div>
+                </div>
+
+                <div class="mc-row">
+                    <div class="mc-field">
+                        <label class="mc-label" for="bsR">Risk-free rate (%)</label>
+                        <input type="number" id="bsR" value="3.615" step="0.05">
+                    </div>
+                    <div class="mc-field">
+                        <label class="mc-label" for="bsVol">Volatility (%)</label>
+                        <input type="number" id="bsVol" value="46.1579" min="0" step="1">
+                    </div>
+                </div>
+
+                <div class="mc-row">
+                    <div class="mc-field">
+                        <label class="mc-label" for="bsT">Maturity (years)</label>
+                        <input type="number" id="bsT" value="0.5" min="0" step="0.25">
+                    </div>
+                    <div class="mc-field">
+                        <label class="mc-label" for="bsQ">Dividend yield (%)</label>
+                        <input type="number" id="bsQ" value="0" min="0" step="0.1">
+                    </div>
+                </div>
+
+                
+                <p class="mc-hint">
+                    Results update as you type. The default values are the Tesla example from the Python model.
+                </p>
+            </div>
+
+            <div class="mc-results-panel" id="simResults">
+                <p class="mc-placeholder">Loading…</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<script>
+    (function () {
+        var toggle = document.getElementById("menuToggle");
+        var menu = document.getElementById("menu");
+        toggle.addEventListener("click", function () {
+            var open = menu.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+    })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script src="black_scholes-greeks.js"></script>
+</body>
+</html>
